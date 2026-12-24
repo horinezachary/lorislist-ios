@@ -56,7 +56,7 @@ struct LoginView: View {
                     }
 
                     IconField(systemImage: "person.fill") {
-                        TextField("username", text: $username)
+                        TextField("username or email", text: $username)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                             .textContentType(.username)
@@ -113,7 +113,7 @@ struct LoginView: View {
         guard !isWorking else { return }
         let name = username.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty, !password.isEmpty else {
-            errorText = "Enter your username and password."
+            errorText = "Enter your username or email and your password."
             return
         }
         isWorking = true
